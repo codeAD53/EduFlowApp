@@ -9,6 +9,7 @@ import Dashboard from './pages/Dashboard'
 import Generate from './pages/Generate'
 import RoadmapView from './pages/RoadmapView'
 import NotFound from './pages/NotFound1'
+import OAuthCallback from './pages/OAuthCallback'
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
           <Route path='/' element={<Landing />} />
           <Route path='/login' element={<Login />} />
           <Route path='/register' element={<Register />} />
+          <Route path='/oauth/callback' element={<OAuthCallback />} />
 
           {/* Protected Routes */}
           <Route path='/dashboard' element={

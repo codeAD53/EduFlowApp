@@ -6,11 +6,13 @@ import toast from 'react-hot-toast'
 import type { AxiosError } from 'axios'
 import { Eye, EyeOff } from 'lucide-react'
 import {motion} from 'framer-motion'
+import LoginOptional from '../components/login/LoginOptional'
 
 const initialFormState ={
     name: '',
     email: '',
-    password: ''
+    password: '',
+    confirmPassword: ''
 }
 
 const Register = () => {
@@ -20,6 +22,7 @@ const Register = () => {
   const [formData, setFormData] = useState(initialFormState);
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData(prev=>({ ...prev, [e.target.name]: e.target.value }))
@@ -58,6 +61,10 @@ const Register = () => {
     const passwordError = validatePassword(formData.password)
     if(passwordError) {
       toast.error(passwordError)
+      return
+    }
+    if(formData.password !== formData.confirmPassword) {
+      toast.error('Passwords do not match')
       return
     }
     
@@ -178,6 +185,38 @@ transition={{duration: 0.4}} className="min-h-screen bg-gray-950 flex items-cent
                              </button>
             </div>
               </div>
+            
+            {/* Confirm Password */}
+            <div>
+                             <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-400 mb-1">
+                               Confirm Password
+                             </label>
+                             <div className="relative">
+                               <input
+                                 id="confirmPassword"
+                                 type={showConfirmPassword ? "text" : "password"}
+                                 name="confirmPassword"
+                                 value={formData.confirmPassword}
+                                 onChange={handleChange}
+                                 autoComplete="new-password"
+                                 placeholder="••••••••"
+                                 disabled={isLoading}
+                                 required
+                                 className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 pr-12
+                                            text-white placeholder-gray-500 focus:outline-none
+                                            focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500
+                                            transition disabled:cursor-not-allowed"
+                               />
+                               <button
+                                 type="button"
+                                 onClick={() => setShowConfirmPassword(prev => !prev)}
+                                 aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
+                                 className="absolute right-3 top-1/2 -translate-y-1/2 text-indigo-400 hover:text-indigo-300"
+                               >
+                                 {showConfirmPassword ? <EyeOff size={20}/> : <Eye size={20}/>}
+                               </button>
+                             </div>
+            </div>
             {/* Submit */}
             <button
               type="submit"
@@ -210,6 +249,8 @@ transition={{duration: 0.4}} className="min-h-screen bg-gray-950 flex items-cent
             </button>
 
           </form>
+          
+          <LoginOptional />
 
           {/* Footer */}
           <p className="text-center text-gray-500 text-sm mt-6">
