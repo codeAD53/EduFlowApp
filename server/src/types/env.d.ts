@@ -11,5 +11,12 @@ declare namespace NodeJS {
         JWT_EXPIRES_IN:string
         CORS_ORIGIN: string
         GEMINI_API_KEY:string
+        GOOGLE_CLIENT_ID:string
+        GOOGLE_CLIENT_SECRET:string
+        GOOGLE_CALLBACK_URL:string
+        GITHUB_CLIENT_ID:string
+        GITHUB_CLIENT_SECRET:string
+        GITHUB_CALLBACK_URL:string
+        FRONTEND_URL:string
     }
 }

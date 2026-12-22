@@ -1,4 +1,4 @@
-import { createContext, useState } from "react";
+import { createContext, useCallback, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import type { User } from "../types";
 import { STORAGE_KEYS } from "../constants/StorageKEYS";
@@ -34,27 +34,30 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     });
     
 
-    const login = (token: string, user: User) => {
+    const login = useCallback((token: string, user: User) => {
         localStorage.setItem(STORAGE_KEYS.TOKEN, token)
         localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user))
         setToken(token)
         setUser(user)
-    }
+    }, [])
 
-    const logout = () => {
+    const logout = useCallback(() => {
         localStorage.removeItem(STORAGE_KEYS.TOKEN);
         localStorage.removeItem(STORAGE_KEYS.USER)
         setToken(null)
         setUser(null)
-    }
+    }, [])
+
+    const contextValue = useMemo(() => ({
+        user,
+        token,
+        isAuthenticated: !!token && !!user,
+        login,
+        logout
+    }), [user, token, login, logout])
+
     return(
-        <AuthContext.Provider value={{
-            user,
-            token,
-            isAuthenticated: !!token && !!user,
-            login,
-            logout
-        }}>{children}</AuthContext.Provider>
+        <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>
     )
 }
 

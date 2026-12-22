@@ -6,6 +6,7 @@ import authRoutes from './routes/auth.routes.ts'
 import { notFound, globalHandler } from './middlewares/error.middleware.ts';
 import roadmapRoutes from './routes/roadmap.routes.ts'
 import progressRoutes from './routes/progress.routes.ts'
+import quizRoutes from './routes/quiz.routes.ts'
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import { logger } from './utils/logger.ts'
@@ -46,12 +47,12 @@ app.get('/health',(req,res)=>{
     })
 })
 
-app.use('/api/auth',authLimiter,authRoutes);
+app.use('/api/v1/auth',authLimiter,authRoutes);
 
 
-app.use('/api/roadmap',roadmapRoutes)
-app.use('/api/progress',progressRoutes)
-
+app.use('/api/v1/roadmap',roadmapRoutes);
+app.use('/api/v1/progress',progressRoutes);
+app.use("/api/v1/quiz",quizRoutes);
 app.use(notFound);
 app.use(globalHandler);
 
