@@ -183,7 +183,7 @@ Email Verification
 Refresh Token Authentication
 Swagger/OpenAPI Documentation
 Resource Availability Verification
-AI Quiz Generation
+
 Notes System
 User Analytics
 

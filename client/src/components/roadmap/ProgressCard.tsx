@@ -41,14 +41,17 @@ const ProgressCard = ({
       </div>
 
       {/* Progress Bar */}
-      <div className="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
-        <div
-          className="bg-indigo-500 h-full rounded-full transition-all duration-500"
-          style={{
-            width: `${progress.completion_percentage}%`,
-          }}
-        />
-      </div>
+      <motion.div
+        className="h-3 bg-indigo-500 rounded-full"
+        initial={{ width: 0 }}
+        animate={{
+          width: `${progress.completion_percentage}%`
+        }}
+        transition={{
+          duration: 0.6,
+          ease: "easeOut"
+        }}
+      />
 
       {/* Footer */}
       <div className="flex items-center justify-between mt-4 text-sm text-gray-500">

@@ -57,3 +57,13 @@ export interface RoadmapProgress {
     status: ProgressStatus
   }[]
 }
+
+export interface QuizQuestions {
+  question: string;
+  options: string[];
+  correctAnswer: number;
+}
+
+export interface Quiz{
+  questions: QuizQuestions[];
+}

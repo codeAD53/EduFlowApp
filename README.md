@@ -1,5 +1,5 @@
 # EduFlow App
-### AI-Powered Dynamic Learning Roadmap Platform
+### AI Powered Dynamic Learning Roadmap Platform
 
 EduFLow is a full-stack web application that generates personalized learning roadmaps using AI. Users can get a structured, week-by-week learning path for any topic, track their progress, and stay on course toward their learning goals.
 
@@ -11,7 +11,7 @@ EduFLow is a full-stack web application that generates personalized learning roa
 -  **Progress Tracking** - Mark Topic as not started, in progress , or completed. See your completion percentage in real time.
 -   **JWT-Authentication** - Secure register and login with hashed passwords and token based auth.
 -   **Protected Routes** - All roadmap and progress data is private to each other.
--   **Cascade Deletes** - Deleting a roadmap cleans up all related topics,  resources, and progress automatically.
+-   **Cascade Deletes** - Deleting a roadmap cleans up all related topics, resources, and progress automatically.
 
  ---
 

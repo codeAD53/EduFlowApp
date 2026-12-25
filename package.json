@@ -1,0 +1,26 @@
+{
+  "name": "eduflow",
+  "version": "1.0.0",
+  "description": "EduFLow is a full-stack web application that generates personalized learning roadmaps using AI. Users can get a structured, week-by-week learning path for any topic, track their progress, and stay on course toward their learning goals.",
+  "main": "index.js",
+
+  "workspaces" : [
+    "client",
+    "server"
+  ],
+
+  "scripts": {
+    "build": "npm run build --workspaces --if-present"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codeAD53/EduFlowApp.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/codeAD53/EduFlowApp/issues"
+  },
+  "homepage": "https://github.com/codeAD53/EduFlowApp#readme"
+}

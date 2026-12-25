@@ -3,26 +3,33 @@ import toast from "react-hot-toast";
 import { generateRoadmap } from "../services/roadmap.services";
 
 const initialForm = {
-    title: "",
-    goal: "",
-    level: "",
-    duration: ""
+  title: "",
+  goal: "",
+  level: "",
+  duration: ""
 };
 
 export const useGenerateRoadmap = () => {
-    const [formData, setFormData] = useState(initialForm);
-    const [isLoading, setIsLoading] = useState(false);
-    
-    const handleChange = (e:ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        setFormData((prev)=>({...prev, [e.target.name]: e.target.value}));
-    };
+  const [formData, setFormData] = useState(initialForm);
+  const [isLoading, setIsLoading] = useState(false);
 
-    const handleSelect = (field: keyof typeof initialForm, value: string) => {
-        setFormData((prev)=>({...prev, [field]: value,}));
-    };
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
 
-    const generate = async () => {
-      if(isLoading) return null;
+  const handleSelect = (field: keyof typeof initialForm, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value, }));
+  };
+
+  const setTopic = (title: string) => {
+    setFormData(prev => ({
+      ...prev,
+      title,
+    }));
+  };
+
+  const generate = async () => {
+    if (isLoading) return null;
     if (!formData.level) {
       toast.error("Please select a level");
       return null;
@@ -60,6 +67,7 @@ export const useGenerateRoadmap = () => {
     handleChange,
     handleSelect,
     generate,
+    setTopic
   };
 
 }

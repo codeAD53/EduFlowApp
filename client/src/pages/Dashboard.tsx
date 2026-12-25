@@ -2,7 +2,6 @@ import { useNavigate } from "react-router-dom"
 import { useAuth } from "../hooks/useAuth";
 import toast from "react-hot-toast";
 import { BookOpen, CheckCircle2, Clock3, Search } from "lucide-react";
-import Loader from "../components/common/Loader";
 import RoadmapCard from "../components/roadmap/RoadmapCard";
 import Navbar from "../components/layout/Navbar";
 import EmptyState from "../components/common/EmptyState";
@@ -10,6 +9,7 @@ import DashboardHeader from "../components/dashboard/DashboardHeader";
 import { useRoadmaps } from "../hooks/useRoadmaps";
 import StatsCard from "../components/dashboard/StatsCard";
 import { useState } from "react";
+import DashboardSkeleton from "../components/skeletons/DashboardSkeleton";
 
 const Dashboard = () => {
 
@@ -52,11 +52,7 @@ const Dashboard = () => {
                 )}
 
                 {/* Loading state */}
-                {isLoading && (
-                    <div className="py-20">
-                        <Loader size="lg" inline text="Loading your roadmaps..." />
-                    </div>
-                )}
+                {isLoading && <DashboardSkeleton />}
 
                 {/* Empty State */}
                 {!isLoading && roadmaps.length === 0 && (
@@ -102,7 +98,7 @@ const Dashboard = () => {
 
                 {/* Roadmap grid */}
                 {!isLoading && filteredRoadmaps.length > 0 && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div className="grid grid-cols-3 lg:grid-cols-3 gap-5">
                         {filteredRoadmaps.map((roadmap, index) => (
                             <RoadmapCard
                                 key={roadmap.roadmap_id}

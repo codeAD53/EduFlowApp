@@ -1,4 +1,4 @@
-import React from "react"
+import React, { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom";
 import { BarChart3, BookIcon, Clock, Sparkles, Target } from "lucide-react";
 import { motion } from 'framer-motion'
@@ -8,12 +8,45 @@ import PageHeader from "../components/layout/PageHeader";
 const levels = ['beginner', 'intermediate', 'advanced'];
 const durations = ['1 week', '2 weeks', '4 weeks', '6 weeks', '8 weeks', '3 months'];
 
+const exampleTopics = [
+    "React",
+    "Python",
+    "Machine Learning",
+    "DSA",
+    "System Design",
+    "AWS",
+];
+
+const loadingMessages = [
+    "🧠 Analyzing your learning goal...",
+    "📚 Building your roadmap...",
+    "🎯 Personalizing content...",
+    "🚀 Finalizing roadmap...",
+];
+
+
 const Generate = () => {
+
     const navigate = useNavigate();
-    const { formData, isLoading, handleChange, handleSelect, generate } = useGenerateRoadmap();
+    const { formData, isLoading, handleChange, handleSelect, generate, setTopic } = useGenerateRoadmap();
+    const [loadingMessage, setLoadingMessage] = useState(
+        loadingMessages[0]
+    );
+
+    useEffect(() => {
+       if (!isLoading) return;
+       let index = 0;
+       const interval = setInterval(() => {
+         index = (index + 1) % loadingMessages.length;
+         setLoadingMessage(loadingMessages[index]);
+       }, 2000);
+       return () => clearInterval(interval);
+    }, [isLoading]);
+
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        setLoadingMessage(loadingMessages[0]);
         const roadmap = await generate();
         if (roadmap) {
             navigate(`/roadmap/${roadmap.roadmap_id}`);
@@ -57,6 +90,22 @@ const Generate = () => {
                             <input type="text" name="title" value={formData.title} onChange={handleChange} placeholder="e.g. React, Machine Learning, System Design" required disabled={isLoading} maxLength={100} minLength={3} className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500  focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 disabled:cursor-not-allowed" />
                         </div>
 
+                        <div className="flex flex-wrap gap-2 mt-3">
+                            <p className="text-xs text-gray-500 mb-2">
+                                    Popular topics
+                            </p>
+                            {exampleTopics.map((topic) => (
+                                <button
+                                    key={topic}
+                                    type="button"
+                                    onClick={() => setTopic(topic)}
+                                    className="px-3 py-1.5 text-sm rounded-full bg-gray-800 border border-gray-700 text-gray-300 hover:border-indigo-500 hover:text-white transition"
+                                >
+                                    {topic}
+                                </button>
+                            ))}
+                        </div>
+
                         {/* Goal */}
                         <div>
                             <label className="flex items-center gap-2 mb-2 text-sm font-medium text-gray-400">
@@ -80,52 +129,64 @@ const Generate = () => {
                                         type="button"
                                         onClick={() => handleSelect('level', level)}
                                         disabled={isLoading}
-                                        className={`py-3 rounded-lg border text-sm font-medium capitalize transition disabled:cursor-not-allowed ${formData.level === level ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-gray-800 border-gray-700 text-gray-400 hover:border-indigo-500/50'}`}>
-                                        {level}
-                                    </button>
+                                        className={`py-3 rounded-lg border text-sm font-medium capitalize transition disabled:cursor-not-allowed ${formData.level === level ? 'bg-indigo-600 border-indigo-400 text-white ring-2 ring-indigo-500/30 shadow-lg shadow-indigo-500/20' : 'bg-gray-800 border-gray-700 text-gray-400 hover:border-indigo-500/50'}`}>
+                                {level}
+                            </button>
                                 ))}
-                            </div>
                         </div>
+                    </div>
 
-                        {/* Duration */}
-                        <div>
-                            <label className="flex items-center text-sm font-medium text-gray-400 mb-3 gap-2">
-                                <Clock size={14} />
-                                How long do you have?
-                            </label>
-                            <div className="grid grid-cols-3 gap-3">
-                                {durations.map(duration => (
-                                    <button key={duration} type="button"
-                                        onClick={() => handleSelect('duration', duration)} disabled={isLoading} className={`py-3 rounded-lg border text-sm font-semibold transition disabled:cursor-not-allowed ${formData.duration === duration ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-gray-800 border-gray-700 text-gray-400 hover:border-indigo-500/50'}`}>{duration}</button>
-                                ))}
-                            </div>
+                    {/* Duration */}
+                    <div>
+                        <label className="flex items-center text-sm font-medium text-gray-400 mb-3 gap-2">
+                            <Clock size={14} />
+                            How long do you have?
+                        </label>
+                        <div className="grid grid-cols-3 gap-3">
+                            {durations.map(duration => (
+                                <button key={duration} type="button"
+                                    onClick={() => handleSelect('duration', duration)} disabled={isLoading} className={`py-3 rounded-lg border text-sm font-semibold transition disabled:cursor-not-allowed ${formData.duration === duration ? 'bg-indigo-600 border-indigo-400 text-white ring-2 ring-indigo-500/30 shadow-lg shadow-indigo-500/20' : 'bg-gray-800 border-gray-700 text-gray-400 hover:border-indigo-500/50'}`}>{duration}</button>
+                            ))}
                         </div>
+                    </div>
 
-                        {/* Submit */}
-                        <button type="submit" disabled={isLoading} className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-800 disabled:cursor-not-allowed text-white font-semibold py-3.5 rounded-lg transition flex items-center justify-center gap-2">{
-                            isLoading ? (
-                                <div className="flex items-center gap-2">
-                                    <Loader inline size='sm' />
-                                    Generating your roadmap...
-                                </div>
+                    <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-4">
+                        <p className="text-sm font-semibold text-white mb-3">
+                            You'll receive:
+                        </p>
 
-                            ) : (
-                                <>
-                                    <Sparkles size={18} />
-                                    Generate Roadmap
-                                </>
-                            )
-                        }</button>
+                        <ul className="space-y-2 text-sm text-gray-400">
+                            <li>✓ Weekly learning roadmap</li>
+                            <li>✓ Curated learning resources</li>
+                            <li>✓ Progress tracking</li>
+                            <li>✓ Saved roadmap dashboard</li>
+                        </ul>
+                    </div>
+                    {/* Submit */}
+                    <button type="submit" disabled={isLoading} className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-800 disabled:cursor-not-allowed text-white font-semibold py-3.5 rounded-lg transition flex items-center justify-center gap-2">{
+                        isLoading ? (
+                            <div className="flex items-center gap-2">
+                                <Loader inline size='sm' />
+                                {loadingMessage}
+                            </div>
 
-                        {isLoading && (
-                            <p className="text-center text-gray-500 text-sm">
-                                AI is building your personalized roadmap. This takes 10-15 seconds...
-                            </p>
-                        )}
-                    </form>
-                </motion.div>
-            </div>
+                        ) : (
+                            <>
+                                <Sparkles size={18} />
+                                Generate Roadmap
+                            </>
+                        )
+                    }</button>
+
+                    {isLoading && (
+                        <p className="text-center text-gray-500 text-sm">
+                            AI is building your personalized roadmap. This takes 10-15 seconds...
+                        </p>
+                    )}
+                </form>
+            </motion.div>
         </div>
+        </div >
     )
 }
 
